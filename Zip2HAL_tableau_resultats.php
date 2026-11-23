@@ -413,6 +413,9 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 					}
 				}
 			}
+			//Ne pas auto-compléter le champ "Titre du volume" pour une conférence
+			if ($typDoc == "COMM" || $typDoc == "POSTER") {$titreV = '';}
+			
 			echo 'Titre du volume :&nbsp;<textarea id="titreV-'.$idFic.'" name="titreV-'.$idFic.'" class="textarea form-control" style="width: 600px;" onchange="$.post(\'Zip2HAL_liste_actions.php\', {nomfic : \''.$nomfic.'\', action: \'titreV\', valeur: $(this).val(), langue : \''.$lang.'\'});">'.$titreV.'</textarea><br>';
 			
 			$elts = $xml->getElementsByTagName("meeting");
