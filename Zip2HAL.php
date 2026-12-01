@@ -459,6 +459,7 @@ if($racine == "") {$racine = "https://hal-univ-rennes1.archives-ouvertes.fr/";}
 															$tabTit = explode(' ', $titTEI);
 																
 															//$portail = $collport[$racine];
+															$portail = 'https://hal.science/';
 															
 															//Récupération de l'année de publication
 															$anns = $xml->getElementsByTagName("date");

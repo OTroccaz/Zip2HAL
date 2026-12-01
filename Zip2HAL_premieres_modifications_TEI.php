@@ -305,10 +305,10 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 				if (isset($resCR->message->event->name)) {$titreConf = $resCR->message->event->name;}
 				//Ville et pays de la conférence
 				if (isset($resCR->message->event->location)) {
-					$ou = explode(', ', $resCR->message->event->location);
-					$settlement = $ou[0];
-					$paysConf = (isset($countries[$ou[1]])) ? $countries[$ou[1]] : '';
-					$affPays = $ou[1];
+					$oup = explode(', ', $resCR->message->event->location);
+					$settlement = $oup[0];
+					$paysConf = (isset($countries[$oup[1]])) ? $countries[$oup[1]] : '';
+					$affPays = $oup[1];
 				}
 				//Début et fin de la conférence au format aaaa-mm-jj
 				if (isset($resCR->message->event->start->{"date-parts"}[0][0])) {$startDate = $resCR->message->event->start->{"date-parts"}[0][0];}
@@ -498,25 +498,6 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 						}
 						$xml->save($nomfic);
 					}
-					//Y-a-t-il un IdHAL ?
-					if($halAut[$i][$cstIS] != "" && strpos($listIdHAL, $halAut[$i][$cstIS]) === false) {
-						if($ou == "iB") {
-							insertNode($xml, $halAut[$i]['idHali'], $cstAU, $cstAF, $i, "idno", "type", $cstID, $cstNT, "numeric", "iB", $cstAM, "");	
-						}else{
-							insertNode($xml, $halAut[$i]['idHali'], $cstAU, $cstEM, $i, "idno", "type", $cstID, $cstNT, "numeric", "iA", $cstAM, "");	
-						}
-						insertNode($xml, $halAut[$i][$cstIS], $cstAU, "idno", $i, "idno", "type", $cstID, $cstNT, "string", "iB", $cstAM, "");
-						$listIdHAL .= $halAut[$i][$cstIS].'~';
-					}
-					//Y-a-t-il un docid ?
-					if($halAut[$i][$cstDI] != "" && strpos($listdocid, $halAut[$i][$cstDI]) === false) {
-						if($ou == "iB") {
-							insertNode($xml, $halAut[$i][$cstDI], $cstAU, $cstAF, $i, "idno", "type", "halauthorid", "", "", "iB", $cstAM, "");
-						}else{
-							insertNode($xml, $halAut[$i][$cstDI], $cstAU, $cstEM, $i, "idno", "type", "halauthorid", "", "", "iA", $cstAM, "");
-						}
-						$listdocid .= $halAut[$i][$cstDI].'~';
-					}
 					//Id structures des affiliations
 					//Recherche des affiliations remontées globalement sur la base du nom de l'organisme, quel que soit l'auteur mais sous réserve du rattachement de l'auteur à cette affiliation (ex : U1085)
 					for($j = 0; $j < count($halAff); $j++) {
@@ -563,7 +544,26 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 							}
 						}
 					}
-					
+					//Y-a-t-il un IdHAL ?
+					if($halAut[$i][$cstIS] != "" && strpos($listIdHAL, $halAut[$i][$cstIS]) === false) {
+						if($ou == "iB") {
+							insertNode($xml, $halAut[$i]['idHali'], $cstAU, $cstAF, $i, "idno", "type", $cstID, $cstNT, "numeric", "iB", $cstAM, "");	
+						}else{
+							insertNode($xml, $halAut[$i]['idHali'], $cstAU, $cstEM, $i, "idno", "type", $cstID, $cstNT, "numeric", "iA", $cstAM, "");	
+						}
+						insertNode($xml, $halAut[$i][$cstIS], $cstAU, "idno", $i, "idno", "type", $cstID, $cstNT, "string", "iB", $cstAM, "");
+						$listIdHAL .= $halAut[$i][$cstIS].'~';
+						$xml->save($nomfic);
+					}
+					//Y-a-t-il un docid ?
+					if($halAut[$i][$cstDI] != "" && strpos($listdocid, $halAut[$i][$cstDI]) === false) {
+						if($ou == "iB") {
+							insertNode($xml, $halAut[$i][$cstDI], $cstAU, $cstAF, $i, "idno", "type", "halauthorid", "", "", "iB", $cstAM, "");
+						}else{
+							insertNode($xml, $halAut[$i][$cstDI], $cstAU, $cstEM, $i, "idno", "type", "halauthorid", "", "", "iA", $cstAM, "");
+						}
+						$listdocid .= $halAut[$i][$cstDI].'~';
+					}
 					$xml->save($nomfic);
 				}
 			}
