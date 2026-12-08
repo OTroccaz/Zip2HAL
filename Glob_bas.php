@@ -13,7 +13,7 @@
                     <div class="container-fluid">
                         <div class="row">
                             <div class="col-md-6">
-                                <?php echo date('Y', time());?> © Université de Rennes 1 / CNRS - Tous droits réservés
+                                <?php echo date('Y', time());?> © Université de Rennes / CNRS - Tous droits réservés
                             </div>
                             <div class="col-md-6">
                                 <div class="text-md-right footer-links d-none d-md-block">
@@ -25,3 +25,21 @@
                     </div>
                 </footer>
                 <!-- end Footer -->
+								
+								<!-- Piwik -->
+								<!--
+								<script>
+									var _paq = _paq || [];
+									_paq.push(["trackPageView"]);
+									_paq.push(["enableLinkTracking"]);
+
+									(function() {
+										var u=(("https:" == document.location.protocol) ? "https" : "http") + "://visites.univ-rennes1.fr/";
+										_paq.push(["setTrackerUrl", u+"piwik.php"]);
+										_paq.push(["setSiteId", "467"]);
+										var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0]; g.type="text/javascript";
+										g.defer=true; g.async=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+									})();
+								</script>
+								-->
+								<!-- End Piwik Code -->
