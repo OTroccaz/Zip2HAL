@@ -741,7 +741,7 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 		
 		//Docid
 		//Fond bleu fluo pour signaler les discordances des noms d'auteur
-		if ($halAut[$i]['fullName'] != $halAut[$i][$cstFN].' '.$halAut[$i][$cstLN]) {$fondidD = "#2ddff3";}else{$fondidD = "#ffffff;";}
+		if (wd_remove_accents($halAut[$i]['fullName']) != wd_remove_accents($halAut[$i][$cstFN].' '.$halAut[$i][$cstLN])) {$fondidD = "#2ddff3";}else{$fondidD = "#ffffff;";}
 		
 		if (!empty($halAut[$i]['fullName'])) {$qui = "&nbsp;(".$halAut[$i]['fullName'].")";}else{$qui = "";}
 		echo 'Ajouter un docid :&nbsp;<span class="form-inline"><input type="text" id="ajoutDocid'.$i.'-'.$idFic.'" name="ajoutDocid'.$i.'-'.$idFic.'" value="'.$halAut[$i][$cstDI].$qui.'" class="form-control" style="height: 18px; width:250px; background-color:'.$fondidD.';" onchange="$.post(\'Zip2HAL_liste_actions.php\', {nomfic : \''.$nomfic.'\', action: \'ajouterDocid\', pos: '.$i.', valeur: $(this).val()}); majokIdHALSuppr(\'ajoutIdh'.$i.'-'.$idFic.'\');">';
@@ -815,8 +815,9 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 		$ajtAffDD = "~";//Drag and drop > Pour éviter de prendre en compte 2 fois des affiliations > méthode 1 / méthode 2 > avec ou sans prénom/nom
 		for($j = 0; $j < count($halAff); $j++) {
 			if($halAut[$i][$cstAN] != "" && stripos($halAut[$i][$cstAN], $halAff[$j][$cstLA]) !== false && strpos($ajtAff, $halAff[$j][$cstNA]) === false && (($halAut[$i][$cstFN] == $halAff[$j][$cstFN] && $halAut[$i][$cstLN] == $halAff[$j][$cstLN]) || ($halAff[$j][$cstFN] == "" && $halAff[$j][$cstLN] == ""))) {
-				if($halAff[$j]['valid'] == "VALID") {$txtcolor = '#697683';}
-				if($halAff[$j]['valid'] == "OLD") {$txtcolor = '#ff6600';}
+				if($halAff[$j]['valid'] == "VALID") {$txtcolor = '#008000';}
+				if($halAff[$j]['valid'] == "OLD") {$txtcolor = '#993300';}
+				if($halAff[$j]['valid'] == "INCOMING") {$txtcolor = '#ff0000';}
 				$ajtAff .= $halAff[$j][$cstNA]."~";
 				$halAffVal = str_replace('"', '', $halAff[$j]['ncplt']);
 				$halAffVal = str_replace("'", "’", $halAffVal);
@@ -849,7 +850,7 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 					echo '	})(window.jQuery)';
 					echo '</script>';
 				}
-				echo '<span id="aut'.$i.$cstHA.$j.'-'.$idFic.'" draggable="true"><strong><font style=\'color:&nbsp;'.$txtcolor.';\'>'.$halAffVal.'</font></strong></span>';
+				echo '<span id="aut'.$i.$cstHA.$j.'-'.$idFic.'" draggable="true" style="color:'.$txtcolor.';"><strong>'.$halAffVal.'</strong></span>';
 				echo '&nbsp;<span id="Vu-aut'.$i.$cstHA.$j.'-'.$idFic.'"><a style="cursor:pointer;" onclick="$.post(\'Zip2HAL_liste_actions.php\', {nomfic : \''.$nomfic.'\', action: \'supprimerAffil\', pos: '.$i.', valeur: \''.$halAff[$j][$cstDI].'\'}); majokAffil(\'aut'.$i.$cstHA.$j.'-'.$idFic.'\', \''.$halAffVal.'\');"><i class=\'mdi mdi-trash-can-outline mdi-18px text-primary\'></i></a></span>';
 				if (isset($halAff[$j]['ror']) && $halAff[$j]['ror'] == "oui") {
 					echo '<span data-toggle="tooltip" data-html="true" title="<strong>ROR calculé par OpenAlex</strong>" data-original-title=""><i class="mdi mdi-check-bold text-success mdi-18px"></i></span>';
