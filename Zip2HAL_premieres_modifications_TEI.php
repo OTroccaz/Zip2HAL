@@ -429,6 +429,28 @@ if(isset($typDbl) && ($typDbl == "HALCOLLTYP" || $typDbl == "HALTYP")) {//Doublo
 		}
 	}
 	
+	//Si COUV, éditeur scientifique != éditeur commercial
+	if ($typDoc == "COUV") {
+		$editor = '';
+		$elts = $xml->getElementsByTagName("monogr");
+		foreach($elts as $elt) {
+			if ($elt->childNodes->length) {
+				foreach ($elt->childNodes as $child) {
+					if ($child->nodeName == "editor") {
+						$editor = $child->nodeValue;
+						break 2;
+					}
+				}
+			}
+		}
+		deleteNode($xml, $cstMO, "editor", 0, "", "", "", "", $cstEX);
+		$xml->save($nomfic);
+		insertNode($xml, "nonodevalue", "monogr", "imprint", 0, "editor", "", "", "", "", "iB", $cstTN, "");
+		$xml->save($nomfic);
+		insertNode($xml, $editor, "imprint", "biblScope", 0, "publisher", "", "", "", "", "iB", $cstTN, "");
+		$xml->save($nomfic);
+	}
+	
 	//Si présence d'un ISSN, vérification qu'il comporte bien un tiret et ajout éventuel
 	$idns = $xml->getElementsByTagName("idno");
 	foreach($idns as $idn) {
